@@ -41,9 +41,12 @@ jobs:
         run: |
           BIN=build/SoftSpoken_artefacts/Release/AU/SoftSpoken.component/Contents/MacOS/SoftSpoken
           lipo -info "$BIN"
-          xcrun vtool -show-build "$BIN" | grep -E "architecture|minos" | tee minos.txt
-          # Intel slice must run on 10.13; the Apple Silicon slice starts at 11.0 by definition.
-          grep -A3 "x86_64" minos.txt | grep -q "minos 10.13" || { echo "Intel slice does not target macOS 10.13"; exit 1; }
+          xcrun vtool -show-build "$BIN" | tee minos.txt
+          # The Intel slice must run on 10.13 (older targets are recorded as "version 10.13" in
+          # LC_VERSION_MIN_MACOSX, newer ones as "minos"). Apple Silicon starts at 11.0 by definition.
+          awk '/architecture x86_64/{x=1} /architecture arm64/{x=0} x' minos.txt | grep -qE "(minos|version) 10\.13" \
+            || { echo "Intel slice does not target macOS 10.13"; exit 1; }
+          echo "OK: Intel slice runs on macOS 10.13+, Apple Silicon slice on 11.0+"
       - name: Validate AU
         run: |
           killall -9 AudioComponentRegistrar || true
