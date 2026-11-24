@@ -1,0 +1,31 @@
+SOFTSPOKEN - QUICK START
+Humble Bexar Audio
+
+FIND IT IN YOUR DAW
+  Open your DAW and rescan plug-ins if it doesn't show up:
+  - Ableton Live:  Options > Preferences > Plug-Ins > turn on "Use VST3 Plug-In
+                   System Folders", then Rescan.
+  - Cubase:        Studio > VST Plug-in Manager > rescan. Listed under Dynamics.
+  - FL Studio:     Options > Manage plugins > Find more plugins.
+  - Reaper:        Options > Preferences > Plug-ins > VST > Re-scan.
+  - Studio One:    Options > Locations > VST Plug-ins > Reset Blacklist, restart.
+  - Bitwig:        Settings > Locations > rescan.
+  SoftSpoken is listed under "Humble Bexar Audio".
+
+USE IT
+  1. Put SoftSpoken first on the vocal track (before compression).
+  2. Press LEARN (LED blinks green) and play a verse and a chorus. Press STOP.
+     SoftSpoken sets itself up from what it heard.
+  3. Press LISTEN in each section to hear only what's being removed.
+     Hear words?  Raise that section's THRESHOLD.
+     An S or pop slips through?  Lower THRESHOLD.
+  4. RANGE sets how much S sounds are turned down (4-6 dB is natural).
+     CUTOFF sets how much low end is removed on a pop.
+  5. Turn LISTEN off.
+
+  Press "? INSTRUCTIONS" on the plug-in at any time.
+  FINISH (small circles, bottom left of the plug-in) picks the faceplate:
+  Silver, Gunmetal Blue, Burnt Orange, Vintage, Glacier Blue, Pecan,
+  Polished Enamel Cream or Polished Enamel Black.
+
+The full user guide is in the Start menu under Humble Bexar Audio.

@@ -1,0 +1,15 @@
+SoftSpoken 1.0.0 - Humble Bexar Audio
+Vocal de-esser and de-plosive
+
+Before you continue:
+  - Close your DAW (Ableton Live, Cubase, FL Studio, Reaper, Studio One, Bitwig...).
+  - Requires 64-bit Windows 10 or 11 and a 64-bit VST3 host.
+
+What gets installed:
+  - VST3 plug-in:     C:\Program Files\Common Files\VST3\SoftSpoken.vst3
+  - Standalone app:   C:\Program Files\Humble Bexar Audio\SoftSpoken\SoftSpoken.exe
+  - User guide (PDF): C:\Program Files\Humble Bexar Audio\SoftSpoken\
+  - Start menu shortcuts under Humble Bexar Audio
+
+If Windows SmartScreen warned you when opening this installer, that's because it
+isn't code-signed. Click "More info", then "Run anyway".
