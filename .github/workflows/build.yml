@@ -25,7 +25,7 @@ jobs:
 
   macos:
     needs: tests
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     # Optional secrets for a signed + notarized installer:
     #   MACOS_CERTS_P12 (base64 .p12 with both Developer ID certs), MACOS_CERTS_PASSWORD,
     #   APP_CERT, INST_CERT, NOTARY_APPLE_ID, NOTARY_TEAM_ID, NOTARY_PASSWORD (app-specific password)
@@ -94,7 +94,7 @@ jobs:
 
   ios:
     needs: tests
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
       - name: Configure
