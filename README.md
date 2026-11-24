@@ -138,17 +138,17 @@ cmake --build build-tests
 ```
 
 ## Making an installer to share
-After a Release build, run `./installer/macos/make_installer.sh`. It creates `dist/SoftSpoken-1.0.0-macOS.pkg`, which installs the AU and VST3 for all users, plus the user guide in `/Applications/Humble Bexar Audio`. **Customize** in the installer lets people pick which of the three to install. The script works with the bash that ships with macOS (3.2), and the installer it makes runs on macOS 10.13 and later.
+After a Release build, run `./installer/macos/make_installer.sh`. It creates `dist/SoftSpoken-1.1.0-macOS.pkg`, which installs the AU and VST3 for all users, plus the user guide in `/Applications/Humble Bexar Audio`. **Customize** in the installer lets people pick which of the three to install. The script works with the bash that ships with macOS (3.2), and the installer it makes runs on macOS 10.13 and later.
 
 - **Unsigned** (free): works, but macOS blocks it the first time. The other person has to Control-click it and choose Open, or go to **System Settings → Privacy & Security** (**System Preferences → Security & Privacy** on macOS 10.13–12) and click **Open Anyway**.
 - **Signed and notarized** (needs a paid Apple Developer account): opens with no warnings. Create "Developer ID Application" and "Developer ID Installer" certificates, run `xcrun notarytool store-credentials softspoken-notary` once, then set `APP_CERT`, `INST_CERT` and `NOTARY_PROFILE` (see the top of the script) before running it.
 
-**Windows:** after a Release build, run `iscc installer\windows\SoftSpoken.iss` ([Inno Setup 6](https://jrsoftware.org/isinfo.php)). It creates `dist\SoftSpoken-1.0.0-Windows-Setup.exe`, which installs the VST3, the standalone app, the user guide and Start menu shortcuts, and adds an uninstaller.
+**Windows:** after a Release build, run `iscc installer\windows\SoftSpoken.iss` ([Inno Setup 6](https://jrsoftware.org/isinfo.php)). It creates `dist\SoftSpoken-1.1.0-Windows-Setup.exe`, which installs the VST3, the standalone app, the user guide and Start menu shortcuts, and adds an uninstaller.
 
 ## Building installers on GitHub (no Mac or PC needed)
 Push this folder to a GitHub repository. The workflow in `.github/workflows/build.yml` runs on every push. It runs the DSP tests, publishes the user guide, then builds:
-- **SoftSpoken-1.0.0-macOS.pkg** for macOS (AU + VST3, universal, checked with auval), on GitHub's Mac machines
-- **SoftSpoken-1.0.0-Windows-Setup.exe** for Windows (VST3 + standalone, made with Inno Setup from `installer/windows/SoftSpoken.iss`)
+- **SoftSpoken-1.1.0-macOS.pkg** for macOS (AU + VST3, universal, checked with auval), on GitHub's Mac machines
+- **SoftSpoken-1.1.0-Windows-Setup.exe** for Windows (VST3 + standalone, made with Inno Setup from `installer/windows/SoftSpoken.iss`)
 - the iOS AUv3 and app, unsigned, to check that it compiles
 
 Both installers include the user guide.

@@ -8,7 +8,7 @@
 #   NOTARY_PROFILE="softspoken-notary"   # created once with: xcrun notarytool store-credentials softspoken-notary
 set -euo pipefail
 
-VERSION="1.0.0"
+VERSION="1.1.0"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
 ART="${BUILD_DIR:-$ROOT/build}/SoftSpoken_artefacts/Release"

@@ -1,4 +1,5 @@
 #include "PluginEditor.h"
+#include "BexarLogo.h"
 
 using namespace juce;
 
@@ -857,8 +858,14 @@ void SoftSpokenEditor::paintPlate (Graphics& g)
                       Font (FontOptions (10.5f, Font::bold)).withExtraKerningFactor (0.2f), Justification::centredLeft, pal);
 
     // brand
-    ui::drawEngraved (g, "Humble Bexar Audio", { 560.0f, 20.0f, 300.0f, 30.0f },
-                      Font (FontOptions (23.0f, Font::bold | Font::italic)), Justification::centredRight, pal);
+    {
+        // [bear] Humble Bexar Audio: cream-outline bear on Gunmetal Blue and Polished Enamel Black
+        const auto brandFont = Font (FontOptions (23.0f, Font::bold | Font::italic));
+        const bool darkFinish = pal.name == "Gunmetal Blue" || pal.name == "Polished Enamel Black";
+        const auto textArea = bexar::drawBearBeforeLabel (g, "Humble Bexar Audio", brandFont, { 560.0f, 20.0f, 300.0f, 30.0f },
+                                                          Justification::centredRight, darkFinish);
+        ui::drawEngraved (g, "Humble Bexar Audio", textArea, brandFont, Justification::centredRight, pal);
+    }
     ui::drawEngraved (g, "MODEL SS-1", { 560.0f, 52.0f, 300.0f, 16.0f },
                       Font (FontOptions (10.5f, Font::bold)).withExtraKerningFactor (0.25f), Justification::centredRight, pal);
 

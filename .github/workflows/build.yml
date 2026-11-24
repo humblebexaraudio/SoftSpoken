@@ -70,7 +70,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: SoftSpoken-macOS-installer
-          path: dist/SoftSpoken-1.0.0-macOS.pkg
+          path: dist/SoftSpoken-1.1.0-macOS.pkg
 
   windows:
     needs: tests
@@ -90,7 +90,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: SoftSpoken-Windows-installer
-          path: dist/SoftSpoken-1.0.0-Windows-Setup.exe
+          path: dist/SoftSpoken-1.1.0-Windows-Setup.exe
 
   ios:
     needs: tests
@@ -109,8 +109,34 @@ jobs:
           APP=$(find build-ios/SoftSpoken_artefacts -name SoftSpoken.app -type d | head -1)
           ls "$APP/PlugIns"   # the AUv3 extension lives inside the app
           cd "$(dirname "$APP")"
-          zip -qry "$GITHUB_WORKSPACE/dist/SoftSpoken-1.0.0-iOS-unsigned.zip" SoftSpoken.app
+          zip -qry "$GITHUB_WORKSPACE/dist/SoftSpoken-1.1.0-iOS-unsigned.zip" SoftSpoken.app
       - uses: actions/upload-artifact@v4
         with:
           name: SoftSpoken-iOS-unsigned
-          path: dist/SoftSpoken-1.0.0-iOS-unsigned.zip
+          path: dist/SoftSpoken-1.1.0-iOS-unsigned.zip
+
+  release:
+    # A pushed version tag (v1.1.0, …) attaches the installers and the user guide to that tag's GitHub release.
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [macos, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: assets
+          merge-multiple: true
+      - name: Publish the installers and guide
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          find assets -type f \( -name '*.pkg' -o -name '*.exe' -o -name '*.pdf' -o -name '*.zip' \) -print
+          if ! gh release view "$TAG" -R "$REPO" >/dev/null 2>&1; then
+            gh release create "$TAG" -R "$REPO" --verify-tag --title "${REPO#*/} ${TAG#v}" \
+              --notes "Installers and user guide for ${TAG#v}, built from ${GITHUB_SHA::7}."
+          fi
+          find assets -type f \( -name '*.pkg' -o -name '*.exe' -o -name '*.pdf' -o -name '*.zip' \) -print0 \
+            | xargs -0 gh release upload "$TAG" -R "$REPO" --clobber

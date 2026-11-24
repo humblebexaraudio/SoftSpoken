@@ -12,7 +12,7 @@ else()
     endif()
 endif()
 
-project(SoftSpoken VERSION 1.0.0 LANGUAGES C CXX)
+project(SoftSpoken VERSION 1.1.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -104,6 +104,13 @@ target_compile_definitions(SoftSpoken PUBLIC
     JUCE_USE_CURL=0
     JUCE_VST3_CAN_REPLACE_VST2=0
     JUCE_DISPLAY_SPLASH_SCREEN=0)
+
+# Humble Bexar bear head logo for the faceplate label (Source/BexarLogo.h)
+juce_add_binary_data(SoftSpokenBexarLogoData HEADER_NAME BexarLogoData.h NAMESPACE BexarLogoData SOURCES
+    ${CMAKE_CURRENT_SOURCE_DIR}/Resources/logo/humble-bexar-bear-head.png
+    ${CMAKE_CURRENT_SOURCE_DIR}/Resources/logo/humble-bexar-bear-head-cream.png)
+set_target_properties(SoftSpokenBexarLogoData PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_link_libraries(SoftSpoken PRIVATE SoftSpokenBexarLogoData)
 
 target_link_libraries(SoftSpoken
     PRIVATE

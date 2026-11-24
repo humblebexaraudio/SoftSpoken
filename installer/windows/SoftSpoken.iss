@@ -1,9 +1,9 @@
 ; Inno Setup script for SoftSpoken (Windows, 64-bit VST3 + standalone app).
 ; Build first:  cmake -B build  &&  cmake --build build --config Release
 ; Then:         iscc installer\windows\SoftSpoken.iss
-; Output:       dist\SoftSpoken-1.0.0-Windows-Setup.exe
+; Output:       dist\SoftSpoken-1.1.0-Windows-Setup.exe
 
-#define AppVersion "1.0.0"
+#define AppVersion "1.1.0"
 #define Art "..\..\build\SoftSpoken_artefacts\Release"
 
 [Setup]

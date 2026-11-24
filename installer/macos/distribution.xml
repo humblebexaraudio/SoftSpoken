@@ -30,7 +30,7 @@
         <pkg-ref id="com.humblebexar.softspoken.docs"/>
     </choice>
 
-    <pkg-ref id="com.humblebexar.softspoken.au"   version="1.0.0">SoftSpoken-au.pkg</pkg-ref>
-    <pkg-ref id="com.humblebexar.softspoken.vst3" version="1.0.0">SoftSpoken-vst3.pkg</pkg-ref>
-    <pkg-ref id="com.humblebexar.softspoken.docs" version="1.0.0">SoftSpoken-docs.pkg</pkg-ref>
+    <pkg-ref id="com.humblebexar.softspoken.au"   version="1.1.0">SoftSpoken-au.pkg</pkg-ref>
+    <pkg-ref id="com.humblebexar.softspoken.vst3" version="1.1.0">SoftSpoken-vst3.pkg</pkg-ref>
+    <pkg-ref id="com.humblebexar.softspoken.docs" version="1.1.0">SoftSpoken-docs.pkg</pkg-ref>
 </installer-gui-script>

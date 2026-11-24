@@ -17,10 +17,13 @@ from reportlab.platypus import (CondPageBreak, Image, KeepTogether, ListFlowable
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 IMG = os.path.join(HERE, "images")
+
+# Humble Bexar bear head icon, centred at the top of the cover page (Humble-Bexar-Logo-Options.md)
+BEAR_ICON = os.path.join(os.path.dirname(HERE), "Resources", "logo", "humble-bexar-bear-head-icon.png")
 OUT = os.path.join(HERE, "SoftSpoken User Guide.pdf")
 
 PRODUCT = "SoftSpoken"
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 COMPANY = "Humble Bexar Audio"
 
 ORANGE = colors.HexColor("#b5572b")
@@ -103,7 +106,8 @@ def cover(canvas, doc):
 s = []
 
 # ---------------------------------------------------------------- cover
-s += [Spacer(1, 0.7 * inch), P(PRODUCT, cover_t), P("Vocal De-Esser / De-Plosive", cover_s), Spacer(1, 4),
+s += [Spacer(1, 0.05 * inch), Image(BEAR_ICON, width=1.05 * inch, height=1.05 * inch), Spacer(1, 0.12 * inch),
+      P(PRODUCT, cover_t), P("Vocal De-Esser / De-Plosive", cover_s), Spacer(1, 4),
       P("User Guide \u00b7 Version " + VERSION, cover_s), Spacer(1, 0.35 * inch), shot("silver.png", 6.6),
       Spacer(1, 0.35 * inch), P(COMPANY, cover_c), PageBreak()]
 
@@ -133,7 +137,7 @@ s += [P("Welcome", h1),
 s += [CondPageBreak(3.2 * inch), P("1. Installing", h1),
       P("macOS", h2),
       steps(["Quit your DAW.",
-             "Double-click <b>SoftSpoken-1.0.0-macOS.pkg</b> and follow the steps. <b>Customize</b> lets you choose "
+             "Double-click <b>SoftSpoken-1.1.0-macOS.pkg</b> and follow the steps. <b>Customize</b> lets you choose "
              "the Audio Unit, the VST3 and this guide.",
              "If macOS says the installer can't be opened, Control-click it and choose <b>Open</b>. Or allow it in "
              "<b>System Settings \u2192 Privacy &amp; Security</b> (macOS 13 Ventura and later) or <b>System Preferences "
@@ -146,7 +150,7 @@ s += [CondPageBreak(3.2 * inch), P("1. Installing", h1),
             [2.9, 3.6]),
       P("Windows", h2),
       steps(["Close your DAW.",
-             "Run <b>SoftSpoken-1.0.0-Windows-Setup.exe</b>. If SmartScreen warns you, click <b>More info \u2192 Run "
+             "Run <b>SoftSpoken-1.1.0-Windows-Setup.exe</b>. If SmartScreen warns you, click <b>More info \u2192 Run "
              "anyway</b>. The installer isn't code-signed yet.",
              "Choose what to install (VST3, standalone app, user guide) and click <b>Install</b>."]),
       Spacer(1, 4),

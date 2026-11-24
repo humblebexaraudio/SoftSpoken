@@ -1,4 +1,4 @@
-SoftSpoken 1.0.0 - Humble Bexar Audio
+SoftSpoken 1.1.0 - Humble Bexar Audio
 Vocal de-esser and de-plosive
 
 Before you continue:
