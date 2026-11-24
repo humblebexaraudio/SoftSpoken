@@ -37,6 +37,13 @@ jobs:
         run: cmake -B build -G Xcode -DSOFTSPOKEN_FORMATS="AU;VST3"
       - name: Build (universal)
         run: cmake --build build --config Release -- -quiet
+      - name: Check older-Mac support (universal, macOS 10.13+)
+        run: |
+          BIN=build/SoftSpoken_artefacts/Release/AU/SoftSpoken.component/Contents/MacOS/SoftSpoken
+          lipo -info "$BIN"
+          xcrun vtool -show-build "$BIN" | grep -E "architecture|minos" | tee minos.txt
+          # Intel slice must run on 10.13; the Apple Silicon slice starts at 11.0 by definition.
+          grep -A3 "x86_64" minos.txt | grep -q "minos 10.13" || { echo "Intel slice does not target macOS 10.13"; exit 1; }
       - name: Validate AU
         run: |
           killall -9 AudioComponentRegistrar || true
